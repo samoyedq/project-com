@@ -1,0 +1,32 @@
+{
+  "1": {
+    "isbn": "9780596007974",
+    "author": "Marijn Haverbeke",
+    "title": "Eloquent JavaScript",
+    "reviews": {}
+  },
+  "2": {
+    "isbn": "9781491952023",
+    "author": "Kyle Simpson",
+    "title": "You Don't Know JS",
+    "reviews": {}
+  },
+  "3": {
+    "isbn": "9781449365035",
+    "author": "Douglas Crockford",
+    "title": "JavaScript: The Good Parts",
+    "reviews": {}
+  },
+  "4": {
+    "isbn": "9781491927281",
+    "author": "Eric Elliott",
+    "title": "Composing Software",
+    "reviews": {}
+  },
+  "5": {
+    "isbn": "9781491929935",
+    "author": "Sarah Drasner",
+    "title": "SVG Animations",
+    "reviews": {}
+  }
+}
