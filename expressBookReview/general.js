@@ -1,7 +1,9 @@
 const fs = require('fs');
 const path = require('path');
+const axios = require('axios');
 
 const booksFile = path.join(__dirname, 'books.json');
+const BASE_URL = 'http://localhost:5000';
 
 // Helper function to read books
 const readBooks = () => {
@@ -48,35 +50,47 @@ const getBookByISBN = async (isbn) => {
   }
 };
 
-// Task 4: Get books by author
+// Task 4: Get books by author (Axios + async/await)
 const getBooksByAuthor = async (author) => {
   try {
-    const books = await readBooks();
-    const results = [];
-    for (let key in books) {
-      if (books[key].author.toLowerCase().includes(author.toLowerCase())) {
-        results.push(books[key]);
-      }
+    const response = await axios.get(`${BASE_URL}/`);
+    const books = response.data || {};
+    const results = Object.values(books).filter((book) =>
+      book.author.toLowerCase().includes(author.toLowerCase())
+    );
+
+    if (results.length === 0) {
+      throw new Error('Author not found');
     }
+
     return results;
   } catch (err) {
-    throw err;
+    if (err.message === 'Author not found') {
+      throw err;
+    }
+    throw new Error(`Failed to fetch books by author: ${err.message}`);
   }
 };
 
-// Task 5: Get books by title
+// Task 5: Get books by title (Axios + async/await)
 const getBooksByTitle = async (title) => {
   try {
-    const books = await readBooks();
-    const results = [];
-    for (let key in books) {
-      if (books[key].title.toLowerCase().includes(title.toLowerCase())) {
-        results.push(books[key]);
-      }
+    const response = await axios.get(`${BASE_URL}/`);
+    const books = response.data || {};
+    const results = Object.values(books).filter((book) =>
+      book.title.toLowerCase().includes(title.toLowerCase())
+    );
+
+    if (results.length === 0) {
+      throw new Error('Title not found');
     }
+
     return results;
   } catch (err) {
-    throw err;
+    if (err.message === 'Title not found') {
+      throw err;
+    }
+    throw new Error(`Failed to fetch books by title: ${err.message}`);
   }
 };
 
@@ -96,7 +110,7 @@ const addReview = async (isbn, username, review) => {
   try {
     const books = await readBooks();
     let found = false;
-    
+
     for (let key in books) {
       if (books[key].isbn === isbn) {
         books[key].reviews[username] = review;
@@ -104,9 +118,9 @@ const addReview = async (isbn, username, review) => {
         break;
       }
     }
-    
+
     if (!found) throw new Error('Book not found');
-    
+
     await writeBooks(books);
     const book = await getBookByISBN(isbn);
     return book.reviews;
@@ -120,7 +134,7 @@ const deleteReview = async (isbn, username) => {
   try {
     const books = await readBooks();
     let found = false;
-    
+
     for (let key in books) {
       if (books[key].isbn === isbn) {
         if (books[key].reviews[username]) {
@@ -132,9 +146,9 @@ const deleteReview = async (isbn, username) => {
         break;
       }
     }
-    
+
     if (!found) throw new Error('Book not found');
-    
+
     await writeBooks(books);
   } catch (err) {
     throw err;
@@ -148,5 +162,5 @@ module.exports = {
   getBooksByTitle,
   getReviews,
   addReview,
-  deleteReview
+  deleteReview,
 };
