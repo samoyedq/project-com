@@ -28,5 +28,35 @@
     "author": "Sarah Drasner",
     "title": "SVG Animations",
     "reviews": {}
+  },
+  "6": {
+    "isbn": "9781491946023",
+    "author": "David Flanagan",
+    "title": "JavaScript: The Definitive Guide",
+    "reviews": {}
+  },
+  "7": {
+    "isbn": "9781491954331",
+    "author": "Getify Kyle Simpson",
+    "title": "Async & Performance",
+    "reviews": {}
+  },
+  "8": {
+    "isbn": "9781491927268",
+    "author": "Nicholas C. Zakas",
+    "title": "Maintainable JavaScript",
+    "reviews": {}
+  },
+  "9": {
+    "isbn": "9781491952627",
+    "author": "Axel Rauschmayer",
+    "title": "Exploring ES6",
+    "reviews": {}
+  },
+  "10": {
+    "isbn": "9781491927572",
+    "author": "Shelley Powers",
+    "title": "Learning Node.js",
+    "reviews": {}
   }
 }
